@@ -11,6 +11,7 @@ Cut videos on your computer, or edit alongside a Codex chat on your Mac.</p>
   </strong><br />
   <a href="#download-and-install">Installation</a> ·
   <a href="#use-reacut-in-chatgpt">ChatGPT / Codex plugin</a> ·
+  <a href="https://github.com/Xiangyu-CAS/ReaCut/contribute">Contribute</a> ·
   <a href="README.zh-CN.md">简体中文</a>
 </p>
 <p align="center">

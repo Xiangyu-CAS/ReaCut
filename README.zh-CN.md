@@ -11,6 +11,7 @@
   </strong><br />
   <a href="#下载安装">安装步骤</a> ·
   <a href="#在-chatgpt-中使用-reacut">ChatGPT / Codex 插件</a> ·
+  <a href="https://github.com/Xiangyu-CAS/ReaCut/contribute">参与贡献</a> ·
   <a href="README.md">English</a>
 </p>
 <p align="center">

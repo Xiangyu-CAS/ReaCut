@@ -1,5 +1,6 @@
 import { app, BrowserWindow, ipcMain } from 'electron';
 import { readFile } from 'node:fs/promises';
+import { createReadStream } from 'node:fs';
 import path from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { createInterface } from 'node:readline';
@@ -121,7 +122,9 @@ export function startPluginHost(window: BrowserWindow, stop: () => void, readMed
     if (name === 'reacut_import' && args.paths && args.builtinId) throw new Error('Choose paths OR builtinId');
     return result(await command(name.replace('reacut_', ''), args));
   }
-  const lines = createInterface({ input: process.stdin, crlfDelay: Infinity });
+  // Windows GUI executables can close process.stdin despite inheriting a pipe.
+  const inputStream = process.platform === 'win32' ? createReadStream('', { fd: 0, autoClose: false }) : process.stdin;
+  const lines = createInterface({ input: inputStream, crlfDelay: Infinity });
   const send = (value: any) => process.stdout.write(JSON.stringify(value) + '\n');
   // Keep polling frames responsive while an import or native dialog is pending.
   let mutationQueue = Promise.resolve();
